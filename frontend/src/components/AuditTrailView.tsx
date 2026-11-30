@@ -32,6 +32,7 @@ export const AuditTrailView: React.FC = () => {
     } catch (err: any) {
       setError(err?.message || 'Failed to load audit records');
       setLogs([]);
+      setApplied(EMPTY_FILTERS);
     } finally {
       setLoading(false);
     }
