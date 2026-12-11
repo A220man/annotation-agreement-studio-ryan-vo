@@ -43,6 +43,18 @@ describe('AuditTrailView filtering', () => {
     expect(spy).toHaveBeenLastCalledWith({ event_type: 'TASK_CREATED', entity_type: undefined, user_id: undefined });
   });
 
+  it('applies entity_type filter when the form is submitted', async () => {
+    const spy = vi.spyOn(api.audit, 'list').mockResolvedValue([makeLog({ entity_type: 'Task' })]);
+    render(<AuditTrailView />);
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(1));
+
+    fireEvent.change(screen.getByPlaceholderText('e.g. Task'), { target: { value: 'Task' } });
+    fireEvent.click(screen.getByRole('button', { name: /apply filters/i }));
+
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(2));
+    expect(spy).toHaveBeenLastCalledWith({ entity_type: 'Task', event_type: undefined, user_id: undefined });
+  });
+
   it('clears filters and reloads the full log', async () => {
     const spy = vi.spyOn(api.audit, 'list').mockResolvedValue([]);
     render(<AuditTrailView />);
