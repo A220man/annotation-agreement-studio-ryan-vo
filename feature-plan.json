@@ -1,62 +1,16 @@
 {
   "schema_version": 1,
-  "current_feature": "audit-log-filtering",
+  "current_feature": "continue-implementation",
   "features": [
     {
       "id": "continue-implementation",
       "title": "Continue implementation and resolve known failures",
-      "status": "done",
+      "status": "in_progress",
       "acceptance": [
         "Run checks, fix failures, and implement the next planned feature"
       ],
-      "implementation": [
-        "frontend/src/components/ReconciliationQueue.tsx",
-        "frontend/src/components/TaskCoordinator.tsx",
-        "frontend/src/components/AgreementDashboard.tsx"
-      ],
-      "tests": [
-        "frontend/src/components/ReconciliationQueue.test.tsx",
-        "frontend/src/components/AgreementDashboard.test.tsx",
-        "backend/tests/"
-      ]
-    },
-    {
-      "id": "fix-typescript-build-errors",
-      "title": "Fix TypeScript build errors in frontend components",
-      "status": "done",
-      "acceptance": [
-        "Frontend builds without TypeScript errors",
-        "All existing tests pass",
-        "Fix type mismatches in AgreementDashboard, ReconciliationQueue, TaskCoordinator"
-      ],
-      "implementation": [
-        "frontend/src/components/AgreementDashboard.tsx",
-        "frontend/src/components/ReconciliationQueue.tsx",
-        "frontend/src/components/TaskCoordinator.tsx"
-      ],
-      "tests": [
-        "frontend/src/components/ReconciliationQueue.test.tsx",
-        "frontend/src/components/AgreementDashboard.test.tsx",
-        "backend/tests/"
-      ]
-    },
-    {
-      "id": "audit-log-filtering",
-      "title": "Audit log filtering in the web UI",
-      "status": "done",
-      "acceptance": [
-        "AuditTrailView exposes event_type, entity_type and user_id filter inputs plus Apply/Clear controls",
-        "api.audit.list sends the active filters as query parameters to GET /api/audit",
-        "Filter and clear actions trigger a reload and render only matching rows",
-        "Load failures surface an inline error message instead of a blank table"
-      ],
-      "implementation": [
-        "frontend/src/api/client.ts",
-        "frontend/src/components/AuditTrailView.tsx"
-      ],
-      "tests": [
-        "frontend/src/components/AuditTrailView.test.tsx"
-      ]
+      "implementation": [],
+      "tests": []
     }
   ]
 }

@@ -1,63 +1,41 @@
 {
   "schema_version": 1,
-  "current_feature": "huggingface-export",
+  "current_feature": "none",
   "features": [
     {
-      "id": "agreement-report-export",
-      "title": "Agreement Report Export",
+      "id": "audit-log-filtering",
+      "title": "Audit log filtering in the web UI",
       "status": "done",
       "acceptance": [
-        "GET /api/agreement/tasks/{task_id}/export?format=json returns full agreement summary as downloadable JSON",
-        "GET /api/agreement/tasks/{task_id}/export?format=csv returns disagreement matrix and boundary diagnostics as CSV",
-        "Exported reports include Cohen/Fleiss/Krippendorff metrics, confusion matrix, and boundary diagnostics",
-        "Export respects RBAC (requires viewer role)",
-        "Frontend adds Export button to Agreement Dashboard with format selection"
+        "AuditTrailView exposes event_type, entity_type and user_id filter inputs plus Apply/Clear controls",
+        "api.audit.list sends the active filters as query parameters to GET /api/audit",
+        "Filter and clear actions trigger a reload and render only matching rows",
+        "Load failures surface an inline error message instead of a blank table"
       ],
       "implementation": [
-        "backend/app/api/routes/agreement.py",
-        "backend/app/services/agreement_engine.py",
-        "frontend/src/components/AgreementDashboard.tsx",
-        "frontend/src/api/client.ts"
+        "frontend/src/api/client.ts",
+        "frontend/src/components/AuditTrailView.tsx"
       ],
       "tests": [
-        "backend/tests/test_agreement_export.py",
-        "frontend/src/components/AgreementDashboard.test.tsx"
+        "frontend/src/components/AuditTrailView.test.tsx"
       ]
     },
     {
-      "id": "annotation-import-validation",
-      "title": "Annotation Batch Import Validation",
-      "status": "done",
+      "id": "next-feature",
+      "title": "Add Export functionality to audit trail",
+      "status": "planned",
       "acceptance": [
-        "Validates span boundaries within document text lengths on batch import",
-        "Rejects malformed span inputs with detailed error feedback"
+        "AuditTrailView exposes an Export button that downloads CSV of visible rows",
+        "api.audit.export sends selected filters as query parameters to GET /api/audit/export",
+        "Exported file contains columns: Timestamp, Event Type, Actor, Entity, Details"
       ],
       "implementation": [
-        "backend/app/api/routes/annotations.py",
-        "backend/tests/test_batch_import_validation.py"
+        "frontend/src/components/AuditTrailView.tsx",
+        "frontend/src/api/client.ts"
       ],
       "tests": [
-        "backend/tests/test_batch_import_validation.py"
+        "frontend/src/components/AuditTrailView.test.tsx"
       ]
-  },
-    "id": "huggingface-export",
-    "title": "HuggingFace Dataset Export Format",
-    "status": "done",
-    "acceptance": [
-      "GET /api/reconciliation/export/{task_id}?format=hf returns HuggingFace datasets format with tokens, ner_tags, and text",
-      "Export respects RBAC (requires viewer role)",
-      "Frontend adds HuggingFace format option to Reconciliation Queue export dropdown"
-    ],
-    "implementation": [
-      "backend/app/api/routes/reconciliation.py",
-      "backend/app/services/reconciliation_engine.py",
-      "frontend/src/components/ReconciliationQueue.tsx",
-      "frontend/src/api/client.ts"
-    ],
-    "tests": [
-      "backend/tests/test_reconciliation_export_hf.py",
-      "frontend/src/components/ReconciliationQueue.test.tsx"
-    ]
-  }
+    }
   ]
 }
