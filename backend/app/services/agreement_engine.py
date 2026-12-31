@@ -152,7 +152,7 @@ def compute_span_iou(s1: SpanItem, s2: SpanItem) -> float:
     if s1.label != s2.label: return 0.0
     inter = max(0, min(s1.end, s2.end) - max(s1.start, s2.start))
     if inter == 0: return 0.0
-    union = max(1, max(s1.end, s2.end) - min(s1.start, s2.start))
+    union = max(s1.end, s2.end) - min(s1.start, s2.start)
     return round(inter / union, 4)
 
 def compute_span_overlap_f1(spans_1: List[SpanItem], spans_2: List[SpanItem], min_iou: float = 0.5) -> Tuple[float, float, float]:
