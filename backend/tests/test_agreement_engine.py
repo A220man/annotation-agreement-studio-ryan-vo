@@ -83,3 +83,22 @@ def test_boundary_misalignment_diagnosis():
     diag = diagnose_boundary_misalignment(text, s1, s2, "doc-1", "ann1", "ann2")
     assert diag is not None
     assert diag.misalignment_type == "punctuation_boundary"
+
+
+def test_span_iou_adjacent_spans():
+    """Test that IoU is 0 for adjacent spans with no overlap."""
+    s1 = SpanItem(start=0, end=5, label="A")
+    s2 = SpanItem(start=5, end=10, label="A")
+    assert compute_span_iou(s1, s2) == 0.0
+
+
+def test_span_iou_partial_overlap():
+    """Test IoU calculation for partially overlapping spans."""
+    s1 = SpanItem(start=0, end=7, label="A")
+    s2 = SpanItem(start=5, end=10, label="A")
+    iou = compute_span_iou(s1, s2)
+    assert 0.0 < iou < 1.0
+    # inter = min(7,10) - max(0,5) = 7-5 = 2
+    # union = max(7,10) - min(0,5) = 10-0 = 10
+    # IoU = 2/10 = 0.2
+    assert abs(iou - 0.2) < 0.001, f"Expected IoU ≈ 0.2, got {iou}"
